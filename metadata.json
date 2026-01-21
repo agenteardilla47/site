@@ -1,0 +1,5 @@
+{
+  "name": "ELEVATION ROOFTOP Booking",
+  "description": "An elegant and simple booking application for ELEVATION ROOFTOP. It features a calendar, time selection from 5:00 PM to 2:00 AM, and a visual table map for a seamless reservation experience. Designed for static hosting on platforms like Neocities.",
+  "requestFramePermissions": []
+}

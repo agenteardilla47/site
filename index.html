@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>ELEVATION ROOFTOP | Premium Table Reservations</title>
+    
+    <!-- SEO & Social Media Optimization -->
+    <meta name="description" content="Reserve your spot at Elevation Rooftop. Stunning sea views, signature cocktails, and a world-class atmosphere. Max 80 guests per booking." />
+    <meta name="keywords" content="rooftop bar, restaurant booking, sea view dining, elevation rooftop, lounge reservation" />
+    <meta name="author" content="Elevation Rooftop" />
+    <meta name="theme-color" content="#0f172a" />
+    
+    <!-- OpenGraph (Facebook/WhatsApp/Instagram) -->
+    <meta property="og:title" content="ELEVATION ROOFTOP | Online Booking" />
+    <meta property="og:description" content="Experience the city from above. Book your table now for Sea View or City View seating." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Elevation Rooftop Lounge" />
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind & Babel (Optimized for Static Hosting) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              serif: ['Playfair Display', 'serif'],
+            },
+            colors: {
+              'brand-primary': '#c09a58', 
+              'brand-secondary': '#e6c98c',
+              'brand-bg': '#0f172a',      
+              'brand-surface': '#1e293b', 
+              'brand-muted': '#64748b',   
+              'brand-text': '#e2e8f0',    
+            }
+          }
+        }
+      }
+    </script>
+    
+    <style>
+      body { background-color: #0f172a; color: #e2e8f0; overflow-x: hidden; }
+      
+      /* Branded Loader */
+      #app-loader {
+        position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+        background: #0f172a; display: flex; flex-direction: column;
+        align-items: center; justify-content: center; z-index: 9999;
+        transition: opacity 0.5s ease-out;
+      }
+      .loader-logo {
+        color: #c09a58; font-family: 'Playfair Display', serif;
+        font-size: 2.5rem; font-weight: bold; letter-spacing: 0.1em;
+        margin-bottom: 1rem; animation: pulse 2s infinite ease-in-out;
+      }
+      .loader-bar {
+        width: 120px; height: 2px; background: rgba(192, 154, 88, 0.2);
+        position: relative; overflow: hidden; border-radius: 2px;
+      }
+      .loader-bar::after {
+        content: ''; position: absolute; left: -100%; width: 100%; height: 100%;
+        background: #c09a58; animation: loading 1.5s infinite linear;
+      }
+      @keyframes pulse { 0%, 100% { opacity: 0.6; } 50% { opacity: 1; } }
+      @keyframes loading { 0% { left: -100%; } 100% { left: 100%; } }
+      
+      .hide-loader { opacity: 0; pointer-events: none; }
+      
+      /* Better Scrollbar */
+      ::-webkit-scrollbar { width: 6px; }
+      ::-webkit-scrollbar-track { background: #0f172a; }
+      ::-webkit-scrollbar-thumb { background: #c09a58; border-radius: 10px; }
+    </style>
+
+    <script type="importmap">
+    {
+      "imports": {
+        "react": "https://aistudiocdn.com/react@^19.2.0",
+        "react-dom/client": "https://aistudiocdn.com/react-dom@^19.2.0/client",
+        "@google/genai": "https://aistudiocdn.com/@google/genai@^0.14.2",
+        "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+        "react/": "https://aistudiocdn.com/react@^19.2.0/"
+      }
+    }
+    </script>
+    <script type="text/babel" data-type="module" src="index.tsx"></script>
+  </head>
+  <body>
+    <div id="app-loader">
+      <div class="loader-logo">ELEVATION</div>
+      <div class="loader-bar"></div>
+    </div>
+    <div id="root"></div>
+    <script>
+      // Remove loader once the app is mounted
+      window.addEventListener('load', () => {
+        setTimeout(() => {
+          const loader = document.getElementById('app-loader');
+          if (loader) loader.classList.add('hide-loader');
+        }, 800);
+      });
+    </script>
+  </body>
+</html>
